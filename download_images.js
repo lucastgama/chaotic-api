@@ -6,7 +6,7 @@ const sanitize = require("sanitize-filename");
 const DATA_PATH = "./chaotic_locations.json";
 const BASE_DIR = "./downloads/locations";
 
-const imageFields = ["gsx$ic", "gsx$if", "gsx$ia"];
+const imageFields = ["ic", "if", "ia"];
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -51,11 +51,11 @@ async function processCards() {
   const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf-8"));
 
   for (const card of data) {
-    const name = sanitize(card["gsx$name"] || "Unknown");
-    const set = card["gsx$set"] || "UnknownSet";
-    const tribe = card["gsx$tribe"] || "UnknownTribe";
-    const rarity = card["gsx$rarity"] || "UnknownRarity";
-    const splashId = card["gsx$splash"];
+    const name = sanitize(card["name"] || "Unknown");
+    const set = card["set"] || "UnknownSet";
+    const tribe = card["tribe"] || "UnknownTribe";
+    const rarity = card["rarity"] || "UnknownRarity";
+    const splashId = card["splash"];
 
     const folderPath = buildFolderPath(set, tribe, rarity);
 
@@ -68,7 +68,7 @@ async function processCards() {
       }
 
       if (url && url.startsWith("http")) {
-        const suffix = field.replace("gsx$", "");
+        const suffix = field.replace("", "");
         let ext = path.extname(new URL(url).pathname).split("?")[0];
         if (!ext) ext = ".jpg";
 
